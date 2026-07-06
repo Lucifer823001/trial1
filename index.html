@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GullyLabsXMuscleBlaze</title>
+<meta name="description" content="Gully Labs x MuscleBlaze — where street sneakers meet gym fuel. Functional training as a routine." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+<div class="cursor-shoe" id="cursorShoe" aria-hidden="true">
+  <svg viewBox="0 0 48 24" width="30" height="15"><path d="M2 15c0-2 1-3 3-3l6-1 4-4c1-1 3-1 4 1l2 4 12 3c6 1 12 2 12 5 0 1-1 2-3 2H4c-1 0-2-1-2-3z" fill="currentColor"/><path d="M4 18h40" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/><path d="M14 11l2 3M18 9l2 3.5" stroke="rgba(0,0,0,.3)" stroke-width="1.4" stroke-linecap="round"/></svg>
+</div>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <div class="preloader__logos">GULLY LABS <span>×</span> MUSCLEBLAZE</div>
+    <div class="preloader__bar"><span id="preBar"></span></div>
+    <div class="preloader__pct" id="prePct">0%</div>
+  </div>
+</div>
+
+<!-- Scroll progress -->
+<div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__brand" data-cursor="home">
+    <span class="brand-a">GULLY</span><span class="brand-x">×</span><span class="brand-b">MB</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#lab" data-cursor>Custom Lab</a>
+    <a href="#sneakers" data-cursor>Sneakers</a>
+    <a href="#mbedit" data-cursor>MB Editions</a>
+    <a href="#fuel" data-cursor>Fuel</a>
+    <a href="#play" data-cursor>Play</a>
+    <a href="#train" data-cursor>Train</a>
+  </nav>
+  <button class="nav__cart magnetic" id="openCart" data-cursor="cart" aria-label="Open cart">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span class="nav__cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero__glow"></div>
+  <div class="hero__grid"></div>
+
+  <div class="hero__content">
+    <div class="hero__tag" data-reveal>EST. 2026 — LIMITED COLLAB DROP <span class="hero__mbchip">⚡ FUELED BY MUSCLEBLAZE</span></div>
+    <h1 class="hero__title" data-reveal>
+      <span class="line"><span>GULLY</span> <em>LABS</em></span>
+      <span class="line cross">×</span>
+      <span class="line volt"><span>MUSCLE</span><em>BLAZE</em></span>
+    </h1>
+    <p class="hero__sub" data-reveal>
+      Street-built sneakers meet gym-grade fuel. Lace up, load up, and make
+      <b>functional training</b> your daily routine. Built for gym bros who live between the block and the barbell.
+    </p>
+    <div class="hero__cta" data-reveal>
+      <a href="#sneakers" class="btn btn--primary magnetic" data-cursor="cop">Cop the Drop</a>
+      <a href="#train" class="btn btn--ghost magnetic" data-cursor="train">The Routine</a>
+    </div>
+  </div>
+
+  <div class="hero__shoe" id="heroShoe" data-cursor="view">
+    <img class="shoe-photo" id="heroShoeImg" alt="Gully Labs × MuscleBlaze Flux Trainer" />
+    <canvas id="shoeCanvas"></canvas>
+    <div class="hero__shoe-hint" id="heroHint" data-cursor="drag">◐ drag to spin</div>
+  </div>
+
+  <div class="hero__scroll">scroll <span></span></div>
+</section>
+
+<!-- Custom Lab: build your shoe + MB pack, try it on -->
+<section class="lab" id="lab">
+  <div class="section-head">
+    <span class="section-head__idx">00</span>
+    <h2 class="section-head__title" data-reveal>THE CUSTOM LAB</h2>
+    <p class="section-head__note" data-reveal>Design your own GL×MB pair, stack your MuscleBlaze fuel, and see it move on a runner.</p>
+  </div>
+
+  <div class="lab__grid">
+    <!-- 3D preview -->
+    <div class="lab__stage" data-cursor="spin">
+      <canvas id="labCanvas"></canvas>
+      <div class="lab__toggle">
+        <button class="lab__mode active" id="labModeShoe" data-cursor>👟 Shoe</button>
+        <button class="lab__mode" id="labModeTryon" data-cursor>🏃 Try it on</button>
+      </div>
+      <div class="lab__badge">LIVE 3D</div>
+    </div>
+
+    <!-- Controls -->
+    <div class="lab__controls">
+      <div class="lab__group">
+        <span class="lab__label">1 · Base colorway</span>
+        <div class="lab__chips" id="labBase"></div>
+      </div>
+      <div class="lab__group">
+        <span class="lab__label">2 · Laces</span>
+        <div class="lab__chips lab__chips--dot" id="labLaces"></div>
+      </div>
+      <div class="lab__group">
+        <span class="lab__label">3 · Sole</span>
+        <div class="lab__chips lab__chips--dot" id="labSole"></div>
+      </div>
+      <div class="lab__group">
+        <span class="lab__label">4 · Size (UK)</span>
+        <div class="lab__chips lab__chips--size" id="labSize"></div>
+      </div>
+
+      <div class="lab__group lab__group--pack">
+        <span class="lab__label">5 · Build your MuscleBlaze pack</span>
+        <label class="lab__row">
+          <select id="packWhey">
+            <option value="">No protein</option>
+            <option value="Rich Chocolate" selected>Biozyme Whey — Rich Chocolate (+₹2,499)</option>
+            <option value="Cafe Mocha">Biozyme Whey — Cafe Mocha (+₹2,499)</option>
+            <option value="Kesar Thandai">Biozyme Whey — Kesar Thandai (+₹2,499)</option>
+          </select>
+        </label>
+        <div class="lab__checks">
+          <label class="lab__check"><input type="checkbox" id="packPre" /> Pre-Workout <b>+₹1,299</b></label>
+          <label class="lab__check"><input type="checkbox" id="packCreatine" /> Creatine <b>+₹899</b></label>
+          <label class="lab__check"><input type="checkbox" id="packBcaa" /> BCAA <b>+₹1,099</b></label>
+        </div>
+      </div>
+
+      <div class="lab__foot">
+        <div class="lab__price">
+          <span class="lab__price-label">Your build</span>
+          <span class="price"><span class="price__cur">₹</span><span id="labTotal">11,498</span></span>
+        </div>
+        <button class="btn btn--primary magnetic" id="labAdd" data-cursor="add">Add My Build</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>FUNCTIONAL TRAINING ✦ FITNESS AS A ROUTINE ✦ GYM BROS ✦ STREET × STRENGTH ✦ LACE UP LOAD UP ✦ </span>
+    <span>FUNCTIONAL TRAINING ✦ FITNESS AS A ROUTINE ✦ GYM BROS ✦ STREET × STRENGTH ✦ LACE UP LOAD UP ✦ </span>
+  </div>
+</div>
+
+<!-- Cinematic lookbook -->
+<section class="look" id="look" aria-label="Lookbook">
+  <div class="look__media"><img id="lookImg" src="shoe-meadow-banner.jpg" alt="Gully Labs sneakers on green backdrop" /></div>
+  <div class="look__shade"></div>
+  <div class="look__type">
+    <span class="look__line" data-look-line>BUILT IN THE GULLY.</span>
+    <span class="look__line look__line--accent" data-look-line>FUELED BY THE BLAZE.</span>
+    <span class="look__sub" data-look-line>Hand-stitched heritage runners. Gym-grade fuel. One routine.</span>
+  </div>
+</section>
+
+<!-- The Drop -->
+<section class="drop" id="drop">
+  <div class="section-head">
+    <span class="section-head__idx">01</span>
+    <h2 class="section-head__title" data-reveal>THE COLLAB</h2>
+  </div>
+  <div class="drop__grid">
+    <div class="drop__lead" data-reveal>
+      <p>Two worlds, one movement. <b>Gully Labs</b> brings the raw, street-tuned silhouettes.
+      <b>MuscleBlaze</b> brings the science-backed fuel that powers every rep. Together: a capsule
+      built for the athlete who trains hard and lives loud.</p>
+    </div>
+    <div class="drop__stats">
+      <div class="stat" data-reveal><span class="stat__num" data-count="500">0</span><span class="stat__lbl">pairs only</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="3">0</span><span class="stat__lbl">colorways</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="100">0</span><span class="stat__lbl">% functional</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sneakers -->
+<section class="sneakers" id="sneakers">
+  <div class="section-head">
+    <span class="section-head__idx">02</span>
+    <h2 class="section-head__title" data-reveal>THE SNEAKER</h2>
+  </div>
+
+  <div class="sneaker">
+    <div class="sneaker__viz" id="sneakerViz" data-cursor="view in action">
+      <img class="shoe-photo" id="sneakerShoeImg" alt="Gully Labs × MuscleBlaze Flux Trainer" />
+      <canvas id="shoeCanvas2"></canvas>
+      <div class="sneaker__badge">GL×MB</div>
+      <button class="sneaker__play magnetic" id="openShowcase" data-cursor="play">
+        <span class="sneaker__play-ico">▶</span> See them in action
+      </button>
+    </div>
+    <div class="sneaker__info" data-reveal>
+      <h3 class="sneaker__name">FLUX TRAINER</h3>
+      <p class="sneaker__desc">A chunky, cushioned functional trainer engineered for lifting days,
+      conditioning circuits and the walk home. Grip outsole, locked-in midfoot, volt-charged accents.</p>
+
+      <div class="sneaker__colorways">
+        <span class="cw-label">Colorway</span>
+        <div class="cw-swatches" id="cwSwatches"></div>
+        <span class="cw-name" id="cwName">Volt Strike</span>
+      </div>
+
+      <div class="sneaker__sizes">
+        <span class="cw-label">Size (UK)</span>
+        <div class="sizes" id="sizeList"></div>
+      </div>
+
+      <div class="sneaker__buy">
+        <div class="price"><span class="price__cur">₹</span><span id="sneakerPrice">8,999</span></div>
+        <button class="btn btn--primary magnetic" id="addSneaker" data-cursor="add">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MB Editions: co-branded customized shoes -->
+<section class="mbedit" id="mbedit">
+  <div class="section-head">
+    <span class="section-head__idx">02·B</span>
+    <h2 class="section-head__title" data-reveal>MB EDITIONS</h2>
+    <p class="section-head__note" data-reveal>Limited MuscleBlaze-customized pairs — each ships with a matched fuel sachet pack.</p>
+  </div>
+  <div class="mbedit__grid" id="mbeditGrid"></div>
+</section>
+
+<!-- Fuel / MuscleBlaze supplements -->
+<section class="fuel" id="fuel">
+  <div class="section-head">
+    <span class="section-head__idx">03</span>
+    <h2 class="section-head__title" data-reveal>THE FUEL</h2>
+    <p class="section-head__note" data-reveal>MuscleBlaze nutrition to power the routine.</p>
+  </div>
+  <div class="fuel__grid" id="fuelGrid"></div>
+
+  <div class="packs">
+    <h3 class="packs__title" data-reveal>GL×MB COLLAB PACKS</h3>
+    <div class="packs__grid" id="packsGrid"></div>
+  </div>
+</section>
+
+<!-- Bundle -->
+<section class="bundle" id="bundle">
+  <div class="bundle__card" data-reveal>
+    <div class="bundle__tag">BEST VALUE ✦ SAVE ₹1,500</div>
+    <h3 class="bundle__title">THE COMPLETE ATHLETE STACK</h3>
+    <p class="bundle__desc">Flux Trainer + Biozyme Whey (1kg) + Pre-Workout. Everything you need to train, recover and repeat.</p>
+    <div class="bundle__foot">
+      <div class="price price--lg"><s>₹12,797</s> <span class="price__cur">₹</span>11,299</div>
+      <button class="btn btn--volt magnetic" id="addBundle" data-cursor="add">Add Stack</button>
+    </div>
+  </div>
+</section>
+
+<!-- Play — mini games -->
+<section class="play" id="play">
+  <div class="section-head">
+    <span class="section-head__idx">04</span>
+    <h2 class="section-head__title" data-reveal>THE ARCADE</h2>
+    <p class="section-head__note" data-reveal>Play, score, and unlock <b>10% OFF</b> with code <b>GLMB10</b>. Winners train cheaper.</p>
+  </div>
+
+  <div class="play__grid">
+    <!-- Game 1: Flux Runner -->
+    <article class="gcard" data-reveal>
+      <div class="gcard__head">
+        <h3 class="gcard__title">FLUX RUNNER</h3>
+        <span class="gcard__best">Best: <b id="runnerBest">0</b></span>
+      </div>
+      <p class="gcard__sub">Jump the gym gear. Score <b>300</b> to unlock the code. Tap / Space to jump.</p>
+      <div class="gcard__stage">
+        <canvas id="runnerCanvas" width="640" height="220"></canvas>
+        <button class="gcard__start magnetic" id="runnerStart" data-cursor="play">▶ Start Run</button>
+      </div>
+      <div class="gcard__foot"><span>Score: <b id="runnerScore">0</b></span><span id="runnerMsg"></span></div>
+    </article>
+
+    <!-- Game 2: Perfect Rep -->
+    <article class="gcard" data-reveal>
+      <div class="gcard__head">
+        <h3 class="gcard__title">PERFECT REP</h3>
+        <span class="gcard__best">Streak: <b id="repCount">0</b>/5</span>
+      </div>
+      <p class="gcard__sub">Stop the bar inside the green zone. <b>5 perfect reps</b> in a row unlocks the code.</p>
+      <div class="gcard__stage gcard__stage--rep">
+        <div class="rep__track" id="repTrack">
+          <div class="rep__zone" id="repZone"></div>
+          <div class="rep__marker" id="repMarker"></div>
+        </div>
+        <div class="rep__weights">🏋️ <span id="repWeight">40</span> kg</div>
+      </div>
+      <div class="gcard__foot">
+        <button class="btn btn--primary btn--sm magnetic" id="repLock" data-cursor="lift">LIFT!</button>
+        <span id="repMsg"></span>
+      </div>
+    </article>
+  </div>
+
+  <div class="play__reward" id="playReward" hidden>
+    <span class="play__reward-ico">🎉</span>
+    <div>
+      <b>CODE UNLOCKED: GLMB10</b>
+      <p>10% off — auto-applied at checkout. Go cop the drop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Train -->
+<section class="train" id="train">
+  <div class="section-head">
+    <span class="section-head__idx">05</span>
+    <h2 class="section-head__title" data-reveal>THE ROUTINE</h2>
+    <p class="section-head__note" data-reveal>Functional training, built into your week. Fitness isn't an event — it's a routine.</p>
+  </div>
+  <div class="train__grid" id="trainGrid"></div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="footer">
+  <div class="footer__big">GULLY LABS <span>×</span> MUSCLEBLAZE</div>
+  <div class="footer__row">
+    <p>© 2026 GL×MB Collab. Street × Strength. Built for the routine.<br />
+    <small class="footer__credit">3D shoe: "Materials Variants Shoe" © Shopify Inc., CC BY 4.0, via Khronos glTF Sample Models · Runner: Soldier model from three.js examples (Mixamo)</small></p>
+    <!-- Owner-only panel: hidden for customers. Open the site with #admin at the end of the address to reveal. -->
+    <div class="footer__admin" id="adminBar" hidden>
+      <span class="admin-chip">ADMIN</span>
+      <span id="orderTally">0 orders stored</span>
+      <button class="btn btn--tiny magnetic" id="exportOrders" data-cursor="excel">⬇ Download Orders (Excel)</button>
+      <button class="btn btn--tiny magnetic" id="adminHide" data-cursor="hide">Hide</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart Drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="cart" id="cart" aria-label="Shopping cart">
+  <div class="cart__head">
+    <h3>YOUR BAG</h3>
+    <button class="cart__close magnetic" id="closeCart" data-cursor="close" aria-label="Close">✕</button>
+  </div>
+  <div class="cart__items" id="cartItems"></div>
+  <div class="cart__foot">
+    <div class="cart__total"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <p class="cart__ship">Shipping calculated at checkout · Free over ₹9,999</p>
+    <button class="btn btn--primary btn--block magnetic" id="checkoutBtn" data-cursor="checkout">Checkout</button>
+  </div>
+</aside>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="Checkout">
+    <button class="modal__x magnetic" data-close-modal data-cursor="close" aria-label="Close">✕</button>
+    <h3 class="modal__title">CHECKOUT</h3>
+    <p class="modal__sub">Fill in your details — your order is saved and can be exported to Excel / Google Sheets.</p>
+
+    <form id="checkoutForm" class="form" novalidate>
+      <div class="form__grid">
+        <label class="field"><span>Full name *</span><input name="name" type="text" required autocomplete="name" /></label>
+        <label class="field"><span>Email *</span><input name="email" type="email" required autocomplete="email" /></label>
+        <label class="field"><span>Phone *</span><input name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ ]{7,15}" /></label>
+        <label class="field"><span>Pincode *</span><input name="pincode" type="text" required autocomplete="postal-code" pattern="[0-9]{4,8}" /></label>
+        <label class="field field--wide"><span>Address *</span><input name="address" type="text" required autocomplete="street-address" /></label>
+        <label class="field"><span>City *</span><input name="city" type="text" required autocomplete="address-level2" /></label>
+        <label class="field"><span>State *</span><input name="state" type="text" required autocomplete="address-level1" /></label>
+        <label class="field field--wide"><span>Payment method</span>
+          <select name="payment">
+            <option value="COD">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+          </select>
+        </label>
+        <label class="field field--wide"><span>Notes (optional)</span><input name="notes" type="text" placeholder="Landmark, delivery instructions…" /></label>
+        <label class="field field--wide"><span>Coupon code</span><input name="coupon" id="couponInput" type="text" placeholder="Have a code? (Hint: win it in The Arcade)" autocomplete="off" /></label>
+      </div>
+
+      <div class="form__summary">
+        <div class="form__line"><span>Items</span><span id="sumItems">0</span></div>
+        <div class="form__line" id="sumDiscRow" hidden><span>Discount (GLMB10)</span><span id="sumDisc">−₹0</span></div>
+        <div class="form__line"><span>Shipping</span><span id="sumShip">₹0</span></div>
+        <div class="form__line form__line--total"><span>Total</span><span id="sumTotal">₹0</span></div>
+      </div>
+
+      <button type="submit" class="btn btn--volt btn--block magnetic" id="placeOrder" data-cursor="place">Place Order</button>
+      <p class="form__err" id="formErr"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Order Confirmation -->
+<div class="modal" id="confirmModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close-confirm></div>
+  <div class="modal__box modal__box--ok" role="dialog" aria-modal="true">
+    <div class="ok__check">✓</div>
+    <h3 class="modal__title">ORDER PLACED</h3>
+    <p class="modal__sub">Your gear is locked in. A copy of this order is stored locally and can be exported anytime.</p>
+    <div class="ok__id">Order ID: <b id="okOrderId">—</b></div>
+    <div class="ok__meta" id="okMeta"></div>
+    <button class="btn btn--primary btn--block magnetic" data-close-confirm data-cursor="close">Keep Training</button>
+  </div>
+</div>
+
+<!-- Showcase (click the shoe) — 3D shoe over an athletes-in-action backdrop -->
+<div class="modal showcase" id="showcaseModal" aria-hidden="true">
+  <div class="showcase__bg" id="showcaseBg">
+    <div class="showcase__photo" id="showcasePhoto"></div>
+    <video class="showcase__video" id="showcaseVideo" autoplay muted loop playsinline preload="none">
+      <!-- Drop a loop at media/train-loop.mp4 for real footage; otherwise the real-photo scenes show. -->
+      <source src="media/train-loop.mp4" type="video/mp4" />
+    </video>
+    <div class="showcase__scene" id="showcaseScene">
+      <div class="ath ath--run r1">🏃</div>
+      <div class="ath ath--run r2">🏃</div>
+      <div class="ath ath--lift l1">🏋️</div>
+      <div class="ath ath--lift l2">🏋️</div>
+      <div class="ath ath--run r3">🏃</div>
+      <div class="reel reel--a">RUN · LIFT · REPEAT&nbsp;·&nbsp;RUN · LIFT · REPEAT&nbsp;·&nbsp;</div>
+      <div class="reel reel--b">TRAIN · RECOVER · RETURN&nbsp;·&nbsp;TRAIN · RECOVER · RETURN&nbsp;·&nbsp;</div>
+      <div class="showcase__streaks"></div>
+    </div>
+    <div class="showcase__vignette"></div>
+  </div>
+
+  <button class="showcase__x magnetic" id="closeShowcase" data-cursor="close" aria-label="Close">✕</button>
+
+  <div class="showcase__stage">
+    <canvas id="showcaseCanvas"></canvas>
+    <img class="showcase__img" id="showcaseImg" alt="" hidden />
+  </div>
+
+  <div class="showcase__panel">
+    <div class="showcase__eyebrow">GL×MB — IN MOTION</div>
+    <h3 class="showcase__name">FLUX TRAINER</h3>
+    <p class="showcase__copy">Cushioned for the run, locked-in for the lift. Watch it move — then make it yours.</p>
+    <div class="showcase__scenes" id="showcaseScenes">
+      <button class="scene-chip active" data-scene="track" data-cursor>🏟 Track</button>
+      <button class="scene-chip" data-scene="gym" data-cursor>🏋️ Gym</button>
+      <button class="scene-chip" data-scene="office" data-cursor>💼 Office</button>
+    </div>
+    <div class="showcase__cw" id="showcaseCw"></div>
+    <div class="showcase__actions">
+      <div class="price"><span class="price__cur">₹</span>8,999</div>
+      <button class="btn btn--primary magnetic" id="showcaseAdd" data-cursor="add">Add to Cart</button>
+    </div>
+    <div class="showcase__hint">◐ drag to spin · scroll to zoom</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Config: paste your Google Apps Script Web App URL here to auto-save orders to Google Sheets -->
+<script>
+  window.GLMB_CONFIG = {
+    // Optional. Leave "" to store orders locally + Excel export only.
+    ORDER_WEBHOOK_URL: "",
+    // Optional. Add your real shoe photos here to use them instead of the 3D model.
+    // e.g. ["images/shoe-01.png","images/shoe-02.png"]  (see images/README.md)
+    shoeImages: []
+  };
+</script>
+
+<!-- Libraries (loaded from CDN; work offline-from-file once cached) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<!-- App -->
+<script src="shoe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
